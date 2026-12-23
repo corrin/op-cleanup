@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+lib/
+*.json
+*.html
+*.csv
+!results-template.csv
+*.1pux
+data/

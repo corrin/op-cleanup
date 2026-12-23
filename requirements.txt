@@ -1,0 +1,2 @@
+dnspython==2.9.2
+publicsuffix2==2.20191221
