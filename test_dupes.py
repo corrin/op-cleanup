@@ -28,14 +28,17 @@ class Tests(unittest.TestCase):
         data = dict(accounts=[dict(vaults=[dict(items=[
             entry("old", "p1"),
             entry("new", "p2", [("p1", 1600000000), ("p0", 1550000000)]),
-            dict(uuid="pwd", createdAt=1400000000, details=dict(password="p0"))])])])
+            dict(uuid="pwd", createdAt=1400000000, details=dict(password="p0")),
+            entry("imported", "p9", created=946713600)])])])
         with tempfile.TemporaryDirectory() as d:
             path = Path(d)/"x.1pux"
             with zipfile.ZipFile(path, "w") as z:
                 z.writestr("export.data", json.dumps(data))
             facts = dupes.history_facts(path)
-        self.assertEqual(facts["new"], {"pw_since": "2020-09-13T12:26:40+00:00", "superseded": ["old", "pwd"]})
-        self.assertEqual(facts["old"], {"pw_since": "2017-07-14T02:40:00+00:00", "superseded": []})
+        self.assertEqual(facts["new"], {"pw": "new", "pw_since": "2020-09-13T12:26:40+00:00", "superseded": ["old", "pwd"]})
+        self.assertEqual(facts["old"], {"pw": "old", "pw_since": "2017-07-14T02:40:00+00:00", "superseded": []})
+        self.assertEqual(facts["pwd"]["pw"], "pwd")
+        self.assertIsNone(facts["imported"]["pw_since"])
         self.assertNotIn("p1", json.dumps(facts))
 
     def test_history_beats_tagging_dates(self):

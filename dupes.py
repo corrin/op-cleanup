@@ -5,6 +5,10 @@ import json
 import re
 import zipfile
 
+# 1Password launched in 2006. Imported items carry placeholder creation times
+# such as 946713600 (2000-01-01), which say nothing about the password.
+FIRST_REAL_TIME = 1136073600  # 2006-01-01 UTC
+
 OUTCOMES = ("Login succeeded", "Login failed", "Automated check was unsuccessful")
 
 
@@ -27,6 +31,11 @@ def password_labels(stream):
         item, pos = decoder.raw_decode(stream, pos)
         values[item["id"]] = next((f.get("value") or "" for f in item.get("fields", [])
                                    if f.get("purpose") == "PASSWORD"), "")
+    return labels(values)
+
+
+def labels(values):
+    """Turn {item id: password} into {item id: lowest item ID holding that password}; '' for none."""
     first = {}
     for key in sorted(values):
         if values[key]:
@@ -37,9 +46,12 @@ def password_labels(stream):
 def history_facts(path):
     """Read password history from a 1PUX export without keeping any password.
 
-    Returns {item id: {"pw_since": ISO time, "superseded": [ids]}}. pw_since is
+    Returns {item id: {"pw": label, "pw_since": ISO time, "superseded": [ids]}}.
+    pw is the same-password label password_labels gives, taken from the
+    export's current passwords, so no live read is needed. pw_since is
     when the current password was set: the latest passwordHistory time (the
-    moment the previous password was retired), else the item's createdAt.
+    moment the previous password was retired), else the item's createdAt, or
+    None when that time is an import placeholder.
     superseded lists other items whose current password is one of this item's
     old passwords, so those copies hold a replaced password. 1PUX times are
     Unix seconds; a millisecond value fails in fromtimestamp rather than
@@ -54,19 +66,23 @@ def history_facts(path):
                 if item["uuid"] in items:
                     raise ValueError("Item ID repeated across vaults")
                 items[item["uuid"]] = item
-    current = {}
+    values, current = {}, {}
     for key, item in items.items():
         details = item.get("details", {})
         pw = next((f.get("value") for f in details.get("loginFields", [])
-                   if f.get("designation") == "password"), None) or details.get("password")
+                   if f.get("designation") == "password"), None) or details.get("password") or ""
+        values[key] = pw
         if pw:
             current.setdefault(pw, set()).add(key)
+    same = labels(values)
     facts = {}
     for key, item in items.items():
         history = item.get("details", {}).get("passwordHistory", [])
         since = max([h["time"] for h in history] or [item["createdAt"]])
         old = {owner for h in history for owner in current.get(h["value"], ()) if owner != key}
-        facts[key] = {"pw_since": datetime.fromtimestamp(since, timezone.utc).isoformat(),
+        known = since >= FIRST_REAL_TIME
+        facts[key] = {"pw": same[key],
+                      "pw_since": datetime.fromtimestamp(since, timezone.utc).isoformat() if known else None,
                       "superseded": sorted(old)}
     return facts
 

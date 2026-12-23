@@ -35,7 +35,7 @@ if 'history' in sys.argv:
  if not exports:sys.exit('No .1pux export in '+str(ROOT/'export'))
  facts={}
  for f in exports:facts.update(dupes.history_facts(f))
- for i in rows:i.update(facts.get(i['id'],{'pw_since':None,'superseded':[]}))
+ for i in rows:i.update(facts.get(i['id'],{'pw':None,'pw_since':None,'superseded':[]}))
  print('history matched',sum(i['id'] in facts for i in rows),'of',len(rows),'| export only',len(facts.keys()-{i['id'] for i in rows}),'| password set',Counter(i['pw_since'][:4] for i in rows if i['pw_since']).most_common(),flush=True)
  Path('inventory.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1),encoding='utf8')
  print('Delete the export now:',', '.join(str(f.resolve()) for f in exports))
