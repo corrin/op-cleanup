@@ -65,7 +65,7 @@ def count_items():
     counts = Counter(row[1] for row in items.values())
     print(f"Active items {len(items)} | Vaults {len({row[0] for row in items.values()})}")
     print(f"Login {counts['LOGIN']} | Password {counts['PASSWORD']} | Combined {counts['LOGIN'] + counts['PASSWORD']}")
-    inventory = Path.home() / "op-cleanup" / "inventory.json"
+    inventory = Path(__file__).resolve().parent / "data" / "inventory.json"
     if inventory.exists():
         local = {i["id"]: i["category"] for i in json.loads(inventory.read_text(encoding="utf8"))}
         print(f"Live only {len(items.keys() - local.keys())} | Local only {len(local.keys() - items.keys())} | "

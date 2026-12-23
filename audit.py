@@ -2,8 +2,9 @@
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
-os.chdir(Path.home() / 'op-cleanup')
-sys.path.insert(0,'lib')
+ROOT=Path(__file__).resolve().parent
+(ROOT/'data').mkdir(exist_ok=True)
+os.chdir(ROOT/'data')
 from publicsuffix2 import get_sld,get_tld
 import dupes
 def host(url):
@@ -30,8 +31,8 @@ if 'fetch' in sys.argv:
 rows=json.loads(Path('inventory.json').read_text(encoding='utf8'))
 if 'history' in sys.argv:
  # A 1PUX file is the whole account in plain text: delete it after this step.
- exports=sorted(Path('.').glob('*.1pux'))
- if not exports:sys.exit('No .1pux export in '+str(Path.cwd()))
+ exports=sorted((ROOT/'export').glob('*.1pux'))
+ if not exports:sys.exit('No .1pux export in '+str(ROOT/'export'))
  facts={}
  for f in exports:facts.update(dupes.history_facts(f))
  for i in rows:i.update(facts.get(i['id'],{'pw_since':None,'superseded':[]}))
