@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password Rotation Assistant</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><strong><span aria-hidden="true">↻</span> Password Rotation Assistant</strong></header>
+<p id="notice" role="status"></p>
+<section id="start" hidden>
+<button class="primary" id="connect">Retry</button>
+<details id="setup" hidden><summary>Set up the Windows helper</summary>
+<p>Enable desktop app integration with the 1Password SDKs. Run rotation-setup.ps1 with your account name and this extension ID.</p><code id="ext"></code></details>
+</section>
+<main hidden>
+<div id="queue" hidden>
+<section id="card"></section>
+<div class="row"><label for="sort">Queue</label><select id="sort"><option value="old">Oldest modified</option><option value="new">Newest modified</option><option value="name">Alphabetical</option></select></div>
+<p id="count"></p><progress id="meter"></progress>
+<details id="browse" open><summary>Login queue</summary>
+<div class="row"><input id="search" type="search" placeholder="Search title or site" aria-label="Search"></div>
+<div class="row">
+<select id="filter" aria-label="Status"><option>Active</option><option>All</option><option>Skipped</option><option>Needs attention</option><option>Verified</option><option>Unsupported</option><option>Duplicate</option></select></div>
+<div id="list"></div></details>
+</div><details id="connection"><summary>Connection</summary><div class="row"><button id="refresh">Refresh</button><button id="close">Disconnect</button></div></details></main>
+<footer><details><summary>Privacy &amp; support</summary>
+<p>Independent project, unaffiliated with 1Password. Site matching uses 1Password website rules and the active web address. Chrome tab access lets the queue follow site changes. With site permission, sign-in checks observe form submissions and sign-out controls. Reddit and Adobe assistance opens password settings and checks for success or errors. For Reddit, the helper reads the selected login, generates a password with 1Password and saves it in the login. The panel passes both passwords in memory to Reddit’s change form and submits it. Passwords stay out of extension storage and logs. Browsing history is never recorded. Desktop approval grants temporary account-wide access. The helper lists item overviews. If personal unarchiving is enabled, the helper reads and updates the designated login locally. Login titles stay in memory. Progress, identifiers, selected site origins and sort preferences stay in this profile. Disconnect clears the visible queue.</p>
+<p>Only open a public issue if you are comfortable linking your GitHub identity to the site. Never include account details.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/corrin/op-cleanup">Project &amp; setup</a>
+</details></footer>
+<script type="module" src="panel.js"></script></body></html>

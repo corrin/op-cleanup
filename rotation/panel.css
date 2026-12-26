@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+.entry{display:grid;gap:4px;text-align:left;padding:12px}
+#context button,#follow{background:transparent;border:0;color:var(--accent);padding:8px 0}
+#card>a{margin:12px 0;font-size:13px}
+#card>details{border-top:1px solid var(--line)}
+#card>small{letter-spacing:.04em}
+#card>h1{font-size:24px}
+#card>.primary{padding:13px;font-size:15px}
+#count{font-size:13px;margin:16px 0 6px}
+:root{color-scheme:light dark;--accent:light-dark(#086550,#82e1bf);--line:light-dark(#d7e1dd,#394744);--paper:light-dark(white,#1e2929)}
+body{margin:0 auto;padding:16px;max-width:530px;font:14px/1.5 system-ui;background:light-dark(#f4f7f5,#121a1b);color:light-dark(#192f2b,#edf6f1);overflow-wrap:anywhere}
+header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0 0 9px}
+header{margin-bottom:20px;font-size:16px}header span{font-size:24px;vertical-align:middle;color:var(--accent)}
+h1{font-size:21px;line-height:1.25;margin:6px 0}h2{font-size:13px;margin:18px 0 6px}
+p{margin:10px 0}#notice:empty{display:none}
+button,input,select{min-width:0;background:var(--paper);color:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;max-width:100%}
+button:enabled,select,summary{cursor:pointer}button:disabled{cursor:default}#list button:disabled{color:inherit}button:hover,select:hover{border-color:var(--accent)}
+.row>:is(select,input){flex:1}
+button.primary{background:var(--accent);color:light-dark(white,#102920);font-weight:650;width:100%;margin:5px 0}
+section{background:var(--paper);padding:15px;border:1px solid var(--line);border-radius:14px}
+section button,section select,section input{width:100%;margin:4px 0}
+small,summary,a,#count{color:var(--accent);font-weight:600}summary{padding:8px 0}
+progress{width:100%;height:9px;accent-color:var(--accent);display:block;margin:0 0 15px}
+#list button{width:100%;text-align:left;margin-bottom:5px;display:grid;gap:3px}
+#list button[aria-current=true]{border-color:var(--accent);border-left-width:4px}
+footer{margin-top:20px;border-top:1px solid var(--line);font-size:13px}a{display:block}a[hidden]{display:none}
+#notice{font-weight:600}code{user-select:all}details{margin-top:6px}

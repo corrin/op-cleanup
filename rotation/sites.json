@@ -1,0 +1,19 @@
+{
+  "reddit.com": {
+    "status": "Assisted",
+    "signInUrl": "https://www.reddit.com/login/",
+    "settingsUrl": "https://www.reddit.com/settings/",
+    "source": "https://support.reddithelp.com/hc/en-us/articles/360043483511-Where-and-how-can-I-access-my-Reddit-data-and-information"
+  },
+  "adobe.com": {
+    "status": "Assisted",
+    "settingsUrl": "https://account.adobe.com/security",
+    "signInUrl": "https://account.adobe.com/",
+    "source": "https://helpx.adobe.com/account/individual/sign-in-and-security/security-and-recovery/reset-adobe-password.html"
+  },
+  "github.com": {
+    "status": "Manual",
+    "note": "Open Settings, then Password and authentication under Access.",
+    "source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/updating-your-github-access-credentials"
+  }
+}

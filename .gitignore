@@ -7,3 +7,12 @@ __pycache__/
 *.1pux
 data/
 export/
+!rotation/manifest.json
+!rotation/panel.html
+!rotation/sites.json
+private-recordings/
+*.jsonl
+*.har
+*.webm
+*.trace.gz
+RotationAssistant-*-windows.zip

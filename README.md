@@ -1,4 +1,20 @@
-# 1Password cleanup
+# Password Rotation Assistant for 1Password
+
+A free, independent Chrome side panel for Windows that helps you work through saved logins, starting with the website you have open.
+
+**Developer preview.** The helper can modify a selected 1Password login. Start with a disposable account. The offline test suite replays recorded actions for Reddit, GitHub and Adobe. Those tests do not establish that live password changes work on all three sites.
+
+[Installation and limitations](ROTATION.md) ? [Website coverage](ROTATION-SITES.md) ? [Development plan](ROTATION-PLAN.md)
+
+## Help add website support
+
+A useful first contribution is a description of one unfamiliar step. Read [Contributing](CONTRIBUTING.md) or open a [website compatibility report](https://github.com/corrin/op-cleanup/issues/new?template=website.yml). Keep recordings, credentials and logs private.
+
+## Licence
+
+This project is licensed under the [GNU General Public License version 3 only](LICENSE) (`GPL-3.0-only`). Third-party dependencies retain their own licences. Donations are optional.
+
+## Original 1Password cleanup tools
 
 Set up once: `py -3.12 -m venv .venv` then `.venv\Scripts\python -m pip install -r requirements.txt`.
 

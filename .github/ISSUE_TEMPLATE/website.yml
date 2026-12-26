@@ -1,0 +1,34 @@
+name: Website compatibility
+description: Describe a missing step or an unfamiliar form without sharing private data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Keep passwords, email addresses, account IDs, full URLs, recordings, screenshots and logs off GitHub. Only share a site name if you are comfortable doing so.
+  - type: input
+    id: domain
+    attributes:
+      label: Public website domain (optional)
+      placeholder: example.org
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did the first difference occur?
+      options:
+        - Sign-in
+        - Finding account settings
+        - Verifying the current password
+        - Changing the password
+        - Signing out
+        - Signing back in
+        - Import or offline replay
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: What did you expect and what happened?
+      description: Use your own words. Mention redirects or extra prompts without pasting their contents.
+    validations:
+      required: true

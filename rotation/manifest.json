@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Password Rotation Assistant for 1Password",
+  "version": "1.8.6",
+  "minimum_chrome_version": "124",
+  "description": "Change passwords on sites you use. Start with the site you’re on and use 1Password to generate and save each new password.",
+  "permissions": ["sidePanel", "storage", "nativeMessaging", "tabs", "scripting"],
+  "optional_host_permissions": ["https://*/*"],
+  "action": {"default_title": "Change passwords with 1Password"},
+  "background": {"service_worker": "worker.js"},
+  "side_panel": {"default_path": "panel.html"}
+}
